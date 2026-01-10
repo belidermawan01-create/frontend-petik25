@@ -1,0 +1,33 @@
+.footer {
+  background-color: #1f2933;
+  color: white;
+  text-align: center;
+  bottom: 0;
+  width: 100%;
+}
+
+.footer p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.footer a {
+  color: #a7f3d0;
+  text-decoration: none;
+  margin: 0 4px;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.heart {
+  color: red;
+  font-weight: bold;
+}
+
+.motto {
+  margin-top: 12px;
+  font-style: italic;
+  opacity: 0.9;
+}

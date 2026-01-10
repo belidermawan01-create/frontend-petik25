@@ -1,0 +1,48 @@
+.cardd {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.card {
+  width: 260px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card-headerr {
+  background: linear-gradient(135deg, #5b31cc, #4400fd);
+  color: white;
+  padding: 30px;
+  border-radius: 10px 10px 0px 0px;
+  
+}
+.card-header {
+    background-color: black;
+  color: white;
+  padding: 30px;
+  border-radius: 10px 10px 0px 0px;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-body p {
+  text-align: left;
+}
+
+.btn {
+    background-color: #4400fd;
+    border-radius: 15px;
+    margin-top: 30px;
+}
+
+.btnn {
+    background-color: rgb(200, 200, 233);
+    color: #4400fd;
+    border-radius: 15px;
+    margin-top: 30px;
+}
+
