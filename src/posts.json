@@ -1,0 +1,37 @@
+[
+    {
+        "title": "Tutorial belajar reactjs lengkap",
+        "tags": ["reactjs", " frontend"],
+        "author": "Ucup",
+        "data" : "2025-12-23",
+        "isNew" : true
+    },
+     {
+        "title": "Meningkatkan performa reactjs",
+        "tags": ["reactjs", " frontend"],
+        "author": "Budi",
+        "data" : "2025-04-19",
+        "isNew" : false
+    },
+     {
+        "title": "cara menggunakan chakra UI di reactjs",
+        "tags": ["reactjs", " frontend"],
+        "author": "Bambang",
+        "data" : "2026-01-04",
+        "isNew" : true
+    },
+     {
+        "title": "Marquez ngaku bukan rekan setim yang baik, peringkatan buat joan mir",
+        "tags": ["sport", "otomotif"],
+        "author": "Okdwitya Karina Sari",
+        "data" : "2023-02-28",
+        "isNew" : false
+    },
+     {
+        "title": "Ai perlu ditunjang data center mumpuni, Telkom andalkan big box",
+        "tags": ["Teknologi"],
+        "author": "Agus Tri Hartono",
+        "data" : "2025-02-20",
+        "isNew" :false
+    }
+]
