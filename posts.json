@@ -1,0 +1,47 @@
+[
+    {
+        "title": "UST H. ISKANDAR ZULKARNAEN LC.MAG",
+        "img": "../src/assets/baba1.png",
+        "jabatan": "Mudir Ma`had"
+    },{
+        "title": "UST H. RAJA MANGI MARISA LC.MAG ",
+        "img": "../src/assets/raja3.png",
+        "jabatan": "Wakil Mudir"
+    },{
+        "title": "UST H. JOKO WIDODO LC.MAG",
+        "img": "../src/assets/jokowi1.jpg",
+        "jabatan": "Sekretaris"
+    }, {
+        "title": "UST H. BELI DERMAWAN LC.MAG ",
+        "img": "../src/assets/wahyu1.png",
+        "jabatan": "Asisten Mudir"
+    },{
+        "title": "UST H. WAHYU FIRDAUS  LC.MAG",
+        "img": "../src/assets/raja2.png",
+        "jabatan": "Bendahara"
+    },{
+        "title": "UST H. PRABOWO SUBIANTO  LC.MAG",
+        "img": "../src/assets/jokowi.png",
+        "jabatan": "anggota"
+    }, {
+        "title": "UST H. RAJA MANGI MARISA LC.MAG ",
+        "img": "../src/assets/raja1.png",
+        "jabatan": "anggota"
+    },{
+        "title": "UST H. ISKANDAR ZULKARNAEN LC.MAG",
+        "img": "../src/assets/baba1.png",
+        "jabatan": "anggota"
+    },{
+        "title": "UST H. AMBO UPE ACEH LC.MAG",
+        "img": "../src/assets/jokowi.png",
+        "jabatan": "anggota"
+    }, {
+        "title": "UST H. RAJA MANGI MARISA LC.MAG ",
+        "img": "../src/assets/raja1.png",
+        "jabatan": "anggota"
+    },{
+        "title": "UST H. ISKANDAR ZULKARNAEN LC.MAG",
+        "img": "../src/assets/baba1.png",
+        "jabatan": "anggota"
+    }
+]

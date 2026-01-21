@@ -1,24 +1,30 @@
-import React from "react";
+import { Link } from "react-router-dom";
 import heroImgg from "../../assets/react.svg";
-import "./Navbar.css"
+import "./Navbar.css";
 
-const Navbar = ( { AlKautsar, Home, About, Portofolio, Contact, login}) => {
-    return(
-        <header  className="header">
-            <a href="/" className="logo">
-            <img style={{  Width: '1000px' }}  src={heroImgg} alt="Landing" className="logo-img" />
-            </a>
-            <nav className="navbar">
-                <a href="/">{Home}</a>
-                <a href="/">{About}</a>
-                <a href="/">{Portofolio}</a>
-                <a href="/">{Contact}</a>
-                <a href="">
-                </a>
-                    <button className="bb" style={{color:'black', background:'white'}}>{login}</button>
-            </nav>
-        </header>
-    )
-}
+const Navbar = ({ search, setSearch, total }) => {
+  return (
+    <header className="header">
+      <img className="logo-img" src={heroImgg} alt="Logo" />
+
+      <input
+        type="text"
+        placeholder="Cari nama / jabatan..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        className="search-input"
+      />
+
+      
+
+      <nav className="navbar">
+        <Link to="/">Home</Link>
+        <Link to="/blogs">Blogs</Link>
+        <Link to="/portofolio">Portofolio</Link>
+        <button className="bb">Login</button>
+      </nav>
+    </header>
+  );
+};
 
 export default Navbar;

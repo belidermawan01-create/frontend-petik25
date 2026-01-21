@@ -54,3 +54,19 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+body {
+  min-height: 100vh;
+  margin: 0;
+
+  background: green;
+
+  font-family: "Poppins", system-ui, sans-serif;
+}
+html, body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: #16a34a; 
+}
