@@ -1,14 +1,18 @@
 import axios from "axios";
 import React, { useEffect, useState } from 'react'
-import { NavLink, useOutletContext } from 'react-router-dom';
+import { NavLink, useNavigate, useOutletContext } from 'react-router-dom';
 import Card from "../../components/Card/Card";
 import "./Kategori.css"
+import Skeleton from 'react-loading-skeleton';
+import 'react-loading-skeleton/dist/skeleton.css';
 
 const Kategori = () => {
    const [categories, setCategories] = useState([]); 
 //    untuk menyimpan data API kita, useState di sesuaikan dengan data APInya alo object paket [Object] kalo berupa array pake {array}
    const [currentPage, setCurrentPage] = useState(1);
    const { search } = useOutletContext();
+   const [loading, setLoading] = useState(false);
+   const navigate = useNavigate();
 
    useEffect(() => {
     getProductCategories();
@@ -19,16 +23,24 @@ const Kategori = () => {
    }, [search]);
    
    const getProductCategories = async () => {
+    setLoading(true);
+    // Cara pertama untuk get data menggunakan jwt di axios
+    const token = localStorage.getItem("token");
+    
     try {
         const result = await axios.get(
-            `${import.meta.env.VITE_API_URL}/jenis-produk`
-        );
+            `${import.meta.env.VITE_API_URL}/jenis-produk`,{
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            });
         setCategories(result.data.data);
         console.log(categories);
     } catch (error) {
         console.log(error);
-        
-    };
+    } finally {
+        setLoading(false);
+    }
    };
 
    const filteredData = categories.filter((category) => {
@@ -61,11 +73,17 @@ const Kategori = () => {
         
     }
    }
+
+   const handleEdit = (uuid) => {
+    navigate(`/dashboard/kategori/edit/${uuid}`);
+   }
+
+
   return (
     <div>
       <div className='kategori-header'>
         <h3>Daftar Kategori</h3>
-        <NavLink to='/dashboard/kategoti/add'>Tambah Kategori</NavLink>
+        <NavLink to='/dashboard/kategori/add'>Tambah Kategori</NavLink>
       </div>
 
      
@@ -80,7 +98,16 @@ const Kategori = () => {
                 </tr>
             </thead>
             <tbody>
-                {paginatedData.map((category, index) => (
+                {loading ? Array.from({length: 5}).map((_,i) => (
+                            <tr key={i}>
+                                {Array.from({length: 10}).map((_,i) => (
+                                        <td key={i}>
+                                            <Skeleton />
+                                        </td>
+                                    ))}
+                            </tr>
+                        )) :
+                        paginatedData.map((category, index) => (
                 <tr key={index}>
                     <td>{(currentPage - 1) * ITEMS_PER_PAGE + index + 1}</td>
                     <td>{category.nama}</td>
@@ -88,12 +115,13 @@ const Kategori = () => {
                         <img src={category.url} alt="gambar" width={120} />
                     </td>
                     <td>
-                        <button>Edit</button>
+                        <button onClick={() => handleEdit(category.uuid)}>Edit</button>
                         <button onClick={() => handleDelete(category.uuid)}>Delete</button>
                     </td>
                 </tr>
-                ))}
-            </tbody>
+                ))
+                }
+            </tbody> 
         </table>
       </div>
       {/* PAGINATION */}

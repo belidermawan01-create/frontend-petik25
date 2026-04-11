@@ -1,0 +1,89 @@
+.my-navbar {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 25px;
+    margin: 20px;
+    border-radius: 15px; 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: #f1f3f4; 
+    padding: 8px 15px;
+    border-radius: 10px;
+    width: 300px;
+}
+
+.search-icon {
+    color: #5f6368;
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.search-container input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+    color: #333;
+}
+
+.profile-section {
+    position: relative;
+    cursor: pointer;
+}
+
+.nav-logo img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #e0e0e0;
+}
+
+.my-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: #ffffff;
+  color: #0d6efd;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.nav-menu li {
+  cursor: pointer;
+  position: relative;
+  font-size: 15px;
+  transition: 0.3s;
+}
+.nav-menu li:hover::after {
+  width: 100%;
+}
+
+.logout {
+  display: flex;
+  list-style: none;
+}

@@ -1,11 +1,34 @@
-import React, { useState } from 'react';
+import {jwtDecode} from "jwt-decode"
+import React, { useEffect, useState } from 'react';
 import "./MyNavbar.css";
-// Jika kamu punya react-icons, gunakan FiSearch. Jika tidak, bisa pakai emoji atau image.
 import { FiSearch } from 'react-icons/fi'; 
 import petik from "../../assets/petik.png"
+import { useNavigate } from 'react-router-dom';
 const MyNavbar = ({ search, setSearch }) => {
     const [showDropdown, setShowDropdown] = useState(false);
+    const navigate = useNavigate();
 
+    const [username, setUsername] = useState("");
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        navigate("/login")
+    }
+
+    const getUserLogin = () => {
+        try {
+            const token = localStorage.getItem("token");
+            const decoded = jwtDecode(token);
+            setUsername(decoded.username)
+            console.log(decoded);
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    useEffect(() => {
+        getUserLogin();
+    }, [])
     return (
         <nav className="my-navbar">
             <div className="search-container">
@@ -25,11 +48,14 @@ const MyNavbar = ({ search, setSearch }) => {
                     <img style={{backgroundColor:"blue"}} src={petik} alt="User Logo" />
                 </div>
 
-                {/* Menu Dropdown */}
+                {/*Dropdown */}
                 {showDropdown && (
                     <ul className="dropdown-menu">
+                        <li style={{color:"dark"}}>Haii "{username}"</li>
                         <li>Profile</li>
-                        <li>Logout</li>
+                        <li>
+                            <button className="logout" onClick={handleLogout}>Logout</button>
+                        </li>
                     </ul>
                 )}
             </div>

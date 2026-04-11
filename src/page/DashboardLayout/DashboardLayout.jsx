@@ -5,7 +5,9 @@ import "./DashboardLayout.css"
 import { Outlet } from 'react-router-dom'
 
 const DashboardLayout = () => {
+  
     const [search, setSearch] = useState("")
+
   return (
     <div className='dashboard-layout'>
       <Sidebar />

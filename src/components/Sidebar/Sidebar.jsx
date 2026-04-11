@@ -7,11 +7,11 @@ const Sidebar = () => {
     <div className='sidebar'>
       <div className="sidebar-logo">
         <img src={petik} alt="" />
-        <h3>peTIK Niaga</h3>
+        <h3>PeTIK Niaga</h3>
       </div>
       <ul>
         <li>
-          <NavLink to={"./dashboard"}>Dashboard</NavLink>
+          <NavLink to={"./"}>Dashboard</NavLink>
         </li>
         <li>
           <NavLink to={"./pesanan"}>Pesanan</NavLink>
