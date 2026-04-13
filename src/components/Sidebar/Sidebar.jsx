@@ -1,39 +1,51 @@
-import React from 'react'
-import { NavLink } from 'react-router-dom';
-import './Sidebar.css';
+import { jwtDecode } from "jwt-decode";
+import { NavLink } from "react-router-dom";
 import petik from "../../assets/petik.png"
+import "./Sidebar.css";
+
 const Sidebar = () => {
+  const token = localStorage.getItem("token");
+  const decoded = jwtDecode(token);
+  const role = decoded.role;
+
+  console.log(role);
+
+  const menuAdmin = [
+    { to: "/dashboard", lable: "Dashboard" },
+    { to: "/dashboard/pesanan", lable: "Pesanan" },
+    { to: "/dashboard/produk", lable: "Produk" },
+    { to: "/dashboard/Kategori", lable: "Kategori" },
+    { to: "/dashboard/pelanggan", lable: "Pelanggan" },
+    { to: "/dashboard/kartu", lable: "Kartu" },
+    { to: "/dashboard/history", lable: "History" },
+  ];
+
+  const menuPelanggan = [
+    { to: "/dashboard", lable: "Dashboard" },
+    { to: "/dashboard/pesanan", lable: "Pesanan" },
+    { to: "/dashboard/history", lable: "History" },
+  ];
+
+  const menuList = role === "pelanggan" ? menuPelanggan : menuAdmin;
+
   return (
-    <div className='sidebar'>
+    <div className="sidebar">
       <div className="sidebar-logo">
-        <img src={petik} alt="" />
+        <img src={petik} alt="logo" />
         <h3>PeTIK Niaga</h3>
       </div>
       <ul>
-        <li>
-          <NavLink to={"./"}>Dashboard</NavLink>
-        </li>
-        <li>
-          <NavLink to={"./pesanan"}>Pesanan</NavLink>
-        </li>
-        <li>
-          <NavLink to={"./produk"}>Produk</NavLink>
-        </li>
-        <li>
-          <NavLink to={"./kategori"}>Kategori</NavLink>
-        </li>
-        <li>
-          <NavLink to={"./pelanggan"}>Pelanggan</NavLink>
-        </li>
-        <li>
-          <NavLink to={"./kartu"}>Kartu</NavLink>
-        </li>
-        <li>
-          <NavLink to={"./users"}>User</NavLink>
-        </li>
-        <li>
-          <NavLink to={"./history"}>History</NavLink>
-        </li>
+        {menuList.map((menu) => (
+          <li key={menu.to}>
+            <NavLink
+              to={menu.to}
+              className={({ isActive }) => (isActive ? "menu active" : "menu")}
+              end={menu.to === "/dashboard"}
+            >
+              {menu.lable}
+            </NavLink>
+          </li>
+        ))}
       </ul>
     </div>
   );

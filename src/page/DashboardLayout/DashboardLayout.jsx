@@ -11,7 +11,6 @@ const DashboardLayout = () => {
   return (
     <div className='dashboard-layout'>
       <Sidebar />
-
      <div className='dashboard-main'>
       <main className='dashboard-content'>
       <MyNavbar search={search} setSearch={setSearch}/>
