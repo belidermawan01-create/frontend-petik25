@@ -73,7 +73,7 @@ const HalamanUtama = () => {
 
         <div className="btn-group">
           <button className="btn-outline">+ Keranjang</button>
-          <button className="btn-primary">Beli</button>
+          <button className="btn-primary" onClick={() => navigate("/pembayaran", { state: item })}>Beli</button>
         </div>
       </div>
 

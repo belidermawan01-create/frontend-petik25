@@ -22,6 +22,7 @@ import EditPesanan from './page/Pesanan/EditPesanan';
 import EditPelanggan from './page/Pelanggan/EditPelanggan';
 import EditProduk from './page/Produk/EditProduk';
 import EditKartu from './page/Kartu/EditKartu';
+import Pembayaran from './page/Pembayaran/Pembayaran';
 function App() {
 
   return (
@@ -29,6 +30,8 @@ function App() {
     <Routes>
       <Route path='/' element={<HalamanUtama /> }/>
       <Route path='/login' element={<Login/>}/>
+      <Route path="pembayaran" element={<Pembayaran />} />
+
 
       <Route path='/dashboard' element={<DashboardLayout /> }>
       <Route index element={<Dashboard/>}/>
@@ -62,6 +65,7 @@ function App() {
 
       {/*History*/}
       <Route path='/dashboard/history' element={<History /> }/>
+      
       </Route>
     </Routes>
     </>
